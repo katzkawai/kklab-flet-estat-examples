@@ -13,8 +13,8 @@ Container の幅で描く）。統計表IDはサンプル1で検索、絞り込�
 サンプル2のメタ情報ビューアで調べられる。
 
 実行:
-    uv run scripts/flet_app3_ranking.py
-    flet run scripts/flet_app3_ranking.py
+    uv run scripts/flet_app3_ranking.py      # デフォルト＝ローカルの Web で起動（ブラウザが開く）
+    flet run scripts/flet_app3_ranking.py    # デスクトップウィンドウで起動
 """
 import asyncio
 
@@ -176,4 +176,6 @@ async def main(page: ft.Page) -> None:
 
 
 if __name__ == "__main__":
-    ft.run(main)
+    # デフォルトはローカルの Web インターフェイス（既定ブラウザが自動で開く）。
+    # デスクトップウィンドウで起動したい場合は view=ft.AppView.FLET_APP に変更する。
+    ft.run(main, view=ft.AppView.WEB_BROWSER)

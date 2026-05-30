@@ -9,10 +9,9 @@ appID（アプリケーションID）はアプリ起動後に画面上のテキ�
 一覧（スクロール可能なリスト）に表示する。
 
 実行:
-    uv run scripts/flet_app1_search.py            # デスクトップウィンドウで起動
-    # もしくは
-    flet run scripts/flet_app1_search.py          # 同上
-    flet run --web scripts/flet_app1_search.py    # ブラウザで起動
+    uv run scripts/flet_app1_search.py            # デフォルト＝ローカルの Web で起動（ブラウザが開く）
+    # デスクトップウィンドウで起動したいとき
+    flet run scripts/flet_app1_search.py
 
 appID は https://www.e-stat.go.jp/api/ で取得（無料登録）。
 """
@@ -144,4 +143,6 @@ async def main(page: ft.Page) -> None:
 
 
 if __name__ == "__main__":
-    ft.run(main)
+    # デフォルトはローカルの Web インターフェイス（既定ブラウザが自動で開く）。
+    # デスクトップウィンドウで起動したい場合は view=ft.AppView.FLET_APP に変更する。
+    ft.run(main, view=ft.AppView.WEB_BROWSER)

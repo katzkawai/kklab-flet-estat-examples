@@ -12,8 +12,8 @@ getStatsData を絞り込むときに使う cdTab / cdCat01 / cdArea などの�
 調べるのに便利。統計表IDはサンプル1（flet_app1_search.py）で探せる。
 
 実行:
-    uv run scripts/flet_app2_metadata.py
-    flet run scripts/flet_app2_metadata.py
+    uv run scripts/flet_app2_metadata.py      # デフォルト＝ローカルの Web で起動（ブラウザが開く）
+    flet run scripts/flet_app2_metadata.py    # デスクトップウィンドウで起動
 """
 import asyncio
 
@@ -152,4 +152,6 @@ async def main(page: ft.Page) -> None:
 
 
 if __name__ == "__main__":
-    ft.run(main)
+    # デフォルトはローカルの Web インターフェイス（既定ブラウザが自動で開く）。
+    # デスクトップウィンドウで起動したい場合は view=ft.AppView.FLET_APP に変更する。
+    ft.run(main, view=ft.AppView.WEB_BROWSER)
