@@ -119,7 +119,11 @@ async def main(page: ft.Page) -> None:
         label="CORS プロキシ（Web実行時のみ使用 / {url} が対象URLに置換）",
         value=DEFAULT_CORS_PROXY,
         hint_text="例: https://api.allorigins.win/raw?url={url}",
-        helper_text="デスクトップ実行では無視されます。",
+    )
+    proxy_note = ft.Text(
+        "デスクトップ実行では無視されます。",
+        size=11,
+        color=ft.Colors.BLUE_GREY,
     )
     word_field = ft.TextField(label="検索キーワード", value="人口", expand=True)
     limit_field = ft.TextField(label="件数", value="20", width=90)
@@ -198,6 +202,7 @@ async def main(page: ft.Page) -> None:
         ft.Text("e-Stat 統計表検索", size=22, weight=ft.FontWeight.BOLD),
         app_id_field,
         proxy_field,
+        proxy_note,
         ft.Row([word_field, limit_field, search_btn], vertical_alignment=ft.CrossAxisAlignment.END),
         ft.Row([spinner, status]),
         ft.Divider(),
