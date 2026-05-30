@@ -1,0 +1,17 @@
+# ===== 秘密情報 =====
+# appId は画面入力で受け取る方針だが、念のため .env はコミットしない
+.env
+
+# ===== Python / uv =====
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# ===== Flet / ビルド成果物 =====
+build/
+dist/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
